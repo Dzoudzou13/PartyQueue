@@ -58,11 +58,7 @@ const filteredMatches = computed(() => {
 
           <template #footer>
             <MatchBadge>{{ match.ownedCount }} zo {{ match.playerCount }}</MatchBadge>
-            <RouterLink
-              v-if="match.game.id === 'rocket-league'"
-              class="text-link"
-              to="/hry/rocket-league"
-            >
+            <RouterLink class="text-link" :to="{ name: 'game-detail', params: { id: match.game.id } }">
               Detail →
             </RouterLink>
           </template>

@@ -14,7 +14,7 @@ const router = createRouter({
       path: '/hry',
       children: [
         { path: '', name: 'games', component: GamesView },
-        { path: 'rocket-league', name: 'game-detail', component: GameDetailView },
+        { path: ':id', name: 'game-detail', component: GameDetailView },
       ],
     },
     { path: '/moja-kniznica', name: 'library', component: LibraryView },

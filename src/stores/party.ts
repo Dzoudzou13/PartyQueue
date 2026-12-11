@@ -40,6 +40,30 @@ export const usePartyStore = defineStore('party', () => {
 
 })
 
+function toggleOwned(gameId: string) {
+  const player = currentPlayer.value
+  if (!player) return
+
+  if (player.ownedGameIds.includes(gameId)) {
+    player.ownedGameIds = player.ownedGameIds.filter((id) => id !== gameId)
+    return
+  }
+
+  player.ownedGameIds.push(gameId)
+  wishlistGameIds.value = wishlistGameIds.value.filter((id) => id !== gameId)
+}
+
+function toggleWishlist(gameId: string) {
+  const player = currentPlayer.value
+  if (!player || player.ownedGameIds.includes(gameId)) return
+
+  if (wishlistGameIds.value.includes(gameId)) {
+    wishlistGameIds.value = wishlistGameIds.value.filter((id) => id !== gameId)
+  } else {
+    wishlistGameIds.value.push(gameId)
+  }
+}
+
   return {
     games,
     players,
@@ -50,5 +74,7 @@ export const usePartyStore = defineStore('party', () => {
     gameMatches,
     ownedGames,
     wishlistGames,
+    toggleOwned,
+    toggleWishlist,
   }
 })
