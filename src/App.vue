@@ -1,3 +1,9 @@
+<script setup lang="ts">
+import { usePartyStore } from "./stores/party";
+
+const store = usePartyStore();
+</script>
+
 <template>
   <div class="min-h-dvh">
     <header class="border-b border-line bg-ink">
@@ -15,8 +21,8 @@
         </nav>
 
         <span class="flex items-center gap-2 text-sm text-muted">
-          <span class="grid size-8 place-items-center rounded-full bg-orchid/20 font-bold text-orchid" aria-hidden="true">J</span>
-          Jozef
+          <span class="grid size-8 place-items-center rounded-full bg-orchid/20 font-bold text-orchid" aria-hidden="true">{{ store.currentPlayer?.name?.charAt(0) }}</span>
+          {{ store.currentPlayer?.name }}
         </span>
       </div>
     </header>

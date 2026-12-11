@@ -3,6 +3,11 @@ import type { Player } from "@/types/partyqueue";
 
 defineProps<{
   player?: Player;
+  removable?: boolean;
+}>();
+
+const emit = defineEmits<{
+  remove: [playerId: string];
 }>();
 </script>
 
@@ -23,5 +28,14 @@ defineProps<{
         <slot name="detail">{{ player?.platform }}</slot>
       </span>
     </div>
+
+    <button
+      v-if="removable && player"
+      type="button"
+      class="text-link ml-auto shrink-0"
+      @click="emit('remove', player.id)"
+    >
+      Odobrať
+    </button>
   </div>
 </template>

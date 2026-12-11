@@ -64,6 +64,18 @@ function toggleWishlist(gameId: string) {
   }
 }
 
+const addPlayer = (playerId: string) => {
+  const player = players.value.find((p) => p.id === playerId)
+  if (!player || activePlayerIds.value.includes(playerId)) return
+
+  activePlayerIds.value.push(playerId)
+}
+
+const removePlayer = (playerId: string) => {
+  if (playerId === currentPlayerId) return
+  activePlayerIds.value = activePlayerIds.value.filter((id) => id !== playerId)
+}
+
   return {
     games,
     players,
@@ -76,5 +88,7 @@ function toggleWishlist(gameId: string) {
     wishlistGames,
     toggleOwned,
     toggleWishlist,
+    addPlayer,
+    removePlayer,
   }
 })
