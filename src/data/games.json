@@ -1,0 +1,58 @@
+[
+  {
+    "id": "rocket-league",
+    "title": "Rocket League",
+    "description": "Autá s raketovým pohonom hrajú futbal v aréne. V režime Online Free Play si môže partia spoločne zatrénovať.",
+    "genre": "Šport",
+    "platforms": ["PC", "PlayStation", "Xbox", "Nintendo Switch"],
+    "mode": "Online Free Play",
+    "minPlayers": 2,
+    "maxPlayers": 8,
+    "isFree": true,
+    "emoji": "🚀",
+    "cover": "blue",
+    "igdbUrl": "https://www.igdb.com/games/rocket-league"
+  },
+  {
+    "id": "overcooked-2",
+    "title": "Overcooked! 2",
+    "description": "Rozdeľte si úlohy v kuchyni, pripravujte objednávky a skúste ich vydať skôr, než vyprší čas.",
+    "genre": "Kooperácia",
+    "platforms": ["PC", "macOS", "Linux", "PlayStation", "Xbox", "Nintendo Switch"],
+    "mode": "Online kooperácia",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "isFree": false,
+    "emoji": "🍳",
+    "cover": "gold",
+    "igdbUrl": "https://www.igdb.com/games/overcooked-2"
+  },
+  {
+    "id": "among-us",
+    "title": "Among Us",
+    "description": "Posádka plní úlohy na vesmírnej lodi a hlasovaním sa snaží odhaliť sabotérov.",
+    "genre": "Party",
+    "platforms": ["PC", "Android", "iOS", "PlayStation", "Xbox", "Nintendo Switch"],
+    "mode": "Klasická online hra",
+    "minPlayers": 4,
+    "maxPlayers": 15,
+    "isFree": false,
+    "emoji": "🛸",
+    "cover": "red",
+    "igdbUrl": "https://www.igdb.com/games/among-us"
+  },
+  {
+    "id": "deep-rock-galactic",
+    "title": "Deep Rock Galactic",
+    "description": "V tíme vesmírnych baníkov preskúmavate jaskyne, zbierate suroviny a hľadáte cestu späť k únikovej kapsule.",
+    "genre": "Kooperácia",
+    "platforms": ["PC", "PlayStation", "Xbox"],
+    "mode": "Online kooperácia",
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "isFree": false,
+    "emoji": "⛏️",
+    "cover": "green",
+    "igdbUrl": "https://www.igdb.com/games/deep-rock-galactic"
+  }
+]
