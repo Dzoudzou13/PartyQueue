@@ -10,6 +10,7 @@ export interface Game {
   isFree: boolean
   emoji: string
   cover: string
+  coverUrl: string
   igdbUrl: string
 }
 
