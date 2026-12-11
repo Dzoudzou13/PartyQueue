@@ -1,8 +1,32 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import FilterBar from '../components/FilterBar.vue'
 import GameCard from '../components/GameCard.vue'
 import MatchBadge from '../components/MatchBadge.vue'
 import SectionHeading from '../components/SectionHeading.vue'
+import { usePartyStore } from '../stores/party'
+
+const store = usePartyStore()
+
+const search = ref('')
+
+const genre = ref('')
+const platform = ref('')
+
+const genres = computed(() => [...new Set(store.games.map((game) => game.genre))])
+const platforms = computed(() => [...new Set(store.games.flatMap((game) => game.platforms))])
+
+const filteredMatches = computed(() => {
+  const query = search.value.trim().toLowerCase()
+
+  return store.gameMatches.filter(({ game }) => {
+    const matchesSearch = game.title.toLowerCase().includes(query)
+    const matchesGenre = !genre.value || game.genre === genre.value
+    const matchesPlatform = !platform.value || game.platforms.includes(platform.value)
+
+    return matchesSearch && matchesGenre && matchesPlatform
+  })
+})
 </script>
 
 <template>
@@ -12,37 +36,36 @@ import SectionHeading from '../components/SectionHeading.vue'
       <template #description>Prezri si hry a zisti, koľkí z partie ich majú.</template>
     </SectionHeading>
 
-    <FilterBar />
+    <FilterBar enabled v-model:search="search" v-model:genre="genre" v-model:platform="platform" :genres="genres"
+      :platforms="platforms" />
 
     <section>
-      <h2 class="mb-4 text-xl font-bold">Hry pre partiu <span class="ml-1 text-sm font-normal text-muted">4 hry</span></h2>
+      <h2 class="mb-4 text-xl font-bold">
+        Hry pre partiu
+        <span class="ml-1 text-sm font-normal text-muted">
+          ({{ filteredMatches.length }})
+        </span>
+      </h2>
+
+      <p v-if="filteredMatches.length === 0" class="text-sm text-muted">
+        Nenašli sa žiadne hry
+      </p>
       <div class="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
-        <GameCard class="cover-blue">
-          <template #art>🚀</template>
-          Rocket League
-          <template #meta>Šport · PC</template>
-          <template #footer>
-            <MatchBadge>4 zo 4</MatchBadge>
-            <RouterLink class="text-link" to="/hry/rocket-league">Detail →</RouterLink>
+        <GameCard v-for="match in filteredMatches" :key="match.game.id" :game="match.game">
+          <template #meta>
+            {{ match.game.genre }} · {{ match.game.platforms.join(', ') }}
           </template>
-        </GameCard>
-        <GameCard class="cover-gold">
-          <template #art>🍳</template>
-          Overcooked! 2
-          <template #meta>Kooperácia · PC</template>
-          <template #footer><MatchBadge>4 zo 4</MatchBadge></template>
-        </GameCard>
-        <GameCard class="cover-red">
-          <template #art>🛸</template>
-          Among Us
-          <template #meta>Party · PC</template>
-          <template #footer><MatchBadge>4 zo 4</MatchBadge></template>
-        </GameCard>
-        <GameCard>
-          <template #art>⛏️</template>
-          Deep Rock Galactic
-          <template #meta>Kooperácia · PC</template>
-          <template #footer><span class="text-xs text-muted">3 zo 4</span></template>
+
+          <template #footer>
+            <MatchBadge>{{ match.ownedCount }} zo {{ match.playerCount }}</MatchBadge>
+            <RouterLink
+              v-if="match.game.id === 'rocket-league'"
+              class="text-link"
+              to="/hry/rocket-league"
+            >
+              Detail →
+            </RouterLink>
+          </template>
         </GameCard>
       </div>
     </section>
