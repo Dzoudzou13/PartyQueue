@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { VAlert } from 'vuetify/components/VAlert'
 import FilterBar from '../components/FilterBar.vue'
 import GameCard from '../components/GameCard.vue'
 import MatchBadge from '../components/MatchBadge.vue'
@@ -47,10 +48,15 @@ const filteredMatches = computed(() => {
         </span>
       </h2>
 
-      <p v-if="filteredMatches.length === 0" class="text-sm text-muted">
+      <VAlert
+        v-if="filteredMatches.length === 0"
+        color="#a8b6c8"
+        variant="tonal"
+        density="compact"
+      >
         Nenašli sa žiadne hry
-      </p>
-      <div class="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
+      </VAlert>
+      <div v-else class="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
         <GameCard v-for="match in filteredMatches" :key="match.game.id" :game="match.game">
           <template #meta>
             {{ match.game.genre }} · {{ match.game.platforms.join(', ') }}

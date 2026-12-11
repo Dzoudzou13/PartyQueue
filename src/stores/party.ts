@@ -42,20 +42,29 @@ export const usePartyStore = defineStore('party', () => {
     return games.value.filter((game) => wishlistGameIds.value.includes(game.id))
   })
 
-  const gameMatches = computed(() => {
-  const playerCount = activePlayers.value.length
+  const ownersByGameId = computed(() => {
+    const counts = new Map<string, number>()
 
-  return games.value.map((game) => {
-    const ownedCount = activePlayers.value.filter((player) =>
-      player.ownedGameIds.includes(game.id),
-    ).length
+    for (const player of activePlayers.value) {
+      for (const gameId of new Set(player.ownedGameIds)) {
+        counts.set(gameId, (counts.get(gameId) ?? 0) + 1)
+      }
+    }
 
-    const isSuitable = playerCount >= game.minPlayers && playerCount <= game.maxPlayers
-
-    return { game, ownedCount, playerCount, isSuitable }
+    return counts
   })
 
-})
+  const gameMatches = computed(() => {
+    const playerCount = activePlayers.value.length
+    const ownerCounts = ownersByGameId.value
+
+    return games.value.map((game) => ({
+      game,
+      ownedCount: ownerCounts.get(game.id) ?? 0,
+      playerCount,
+      isSuitable: playerCount >= game.minPlayers && playerCount <= game.maxPlayers,
+    }))
+  })
 
 function toggleOwned(gameId: string) {
   const player = currentPlayer.value
@@ -124,7 +133,6 @@ const commonGames = computed(() => {
         activePlayerIds.value = [...new Set([currentPlayerId, ...partyIds])]
       }
     } catch {
-      // Keep the demo state if storage is unavailable or the JSON is invalid.
     }
   }
 

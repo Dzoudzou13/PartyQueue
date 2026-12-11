@@ -1,6 +1,10 @@
+<script setup lang="ts">
+import { VChip } from 'vuetify/components/VChip'
+</script>
+
 <template>
-  <span class="inline-flex items-center gap-1.5 rounded-full bg-lime/10 px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-lime">
-    <span aria-hidden="true">✦</span>
+  <VChip color="#c4f471" variant="tonal" size="small" class="font-semibold">
+    <span class="mr-1" aria-hidden="true">✦</span>
     <slot />
-  </span>
+  </VChip>
 </template>
