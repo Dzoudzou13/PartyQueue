@@ -1,10 +1,27 @@
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { currentPlayerId, demoGames, demoPlayers } from '../data/demoData'
 
+const storageKey = 'partyqueue:v1'
+
+interface SavedPartyState {
+  ownedGameIds: string[]
+  wishlistGameIds: string[]
+  activePlayerIds: string[]
+}
+
+function restoreIds(value: unknown, knownIds: ReadonlySet<string>): string[] | undefined {
+  if (!Array.isArray(value)) return
+
+  const ids = value.filter((id): id is string => typeof id === 'string' && knownIds.has(id))
+  return [...new Set(ids)]
+}
+
 export const usePartyStore = defineStore('party', () => {
   const games = ref(demoGames)
-  const players = ref(demoPlayers)
+  const players = ref(
+    demoPlayers.map((player) => ({ ...player, ownedGameIds: [...player.ownedGameIds] })),
+  )
 
   const activePlayerIds = ref(['jozef', 'marek', 'nikola', 'tomasek'])
   const wishlistGameIds = ref<string[]>([])
@@ -83,6 +100,52 @@ const commonGames = computed(() => {
   .filter((match) => match.isSuitable && match.ownedCount === match.playerCount)
   .map((match) => match.game)
 })
+
+  function loadState() {
+    try {
+      const storedState = localStorage.getItem(storageKey)
+      if (storedState === null) return
+
+      const state: Partial<Record<keyof SavedPartyState, unknown>> | null = JSON.parse(storedState)
+      if (state === null || typeof state !== 'object' || Array.isArray(state)) return
+
+      const knownGameIds = new Set(games.value.map((game) => game.id))
+      const knownPlayerIds = new Set(players.value.map((player) => player.id))
+      const ownedIds = restoreIds(state.ownedGameIds, knownGameIds)
+      const wishlistIds = restoreIds(state.wishlistGameIds, knownGameIds)
+      const partyIds = restoreIds(state.activePlayerIds, knownPlayerIds)
+      const player = currentPlayer.value
+
+      if (player && ownedIds) player.ownedGameIds = ownedIds
+      if (wishlistIds) {
+        wishlistGameIds.value = wishlistIds.filter((id) => !player?.ownedGameIds.includes(id))
+      }
+      if (partyIds) {
+        activePlayerIds.value = [...new Set([currentPlayerId, ...partyIds])]
+      }
+    } catch {
+      // Keep the demo state if storage is unavailable or the JSON is invalid.
+    }
+  }
+
+  function saveState() {
+    const state: SavedPartyState = {
+      ownedGameIds: currentPlayer.value?.ownedGameIds ?? [],
+      wishlistGameIds: wishlistGameIds.value,
+      activePlayerIds: activePlayerIds.value,
+    }
+
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(state))
+    } catch {
+      // Keep the current session usable if the browser blocks storage.
+    }
+  }
+
+  loadState()
+  watch([() => currentPlayer.value?.ownedGameIds, wishlistGameIds, activePlayerIds], saveState, {
+    deep: true,
+  })
 
   return {
     games,
