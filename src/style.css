@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1016;
+  --color-panel: #131b25;
+  --color-raised: #1a2431;
+  --color-line: #283545;
+  --color-paper: #f0f4f8;
+  --color-muted: #a8b6c8;
+  --color-lime: #c4f471;
+  --color-orchid: #ccb7ff;
+  --font-sans: "Avenir Next", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-paper antialiased;
+    background-image: radial-gradient(ellipse at 70% 0%, #172434, transparent 52rem);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-lime;
+  }
+}
+
+@layer components {
+  .nav-link {
+    @apply rounded-lg px-2.5 py-2 text-sm font-semibold text-muted hover:bg-raised hover:text-paper sm:px-3;
+  }
+
+  .nav-link.router-link-active {
+    @apply bg-lime/10 text-lime;
+  }
+
+  .panel {
+    @apply min-w-0 rounded-2xl border border-line bg-panel p-4 sm:p-6;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-10 items-center justify-center rounded-lg bg-lime px-4 py-2 text-sm font-bold text-ink hover:bg-lime/85;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-10 items-center justify-center rounded-lg border border-line bg-raised px-4 py-2 text-sm font-semibold text-paper hover:border-muted;
+  }
+
+  button:disabled {
+    @apply cursor-default opacity-60;
+  }
+
+  .text-link {
+    @apply rounded-sm text-sm font-semibold text-lime hover:underline;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full border border-line bg-ink/60 px-3 py-1.5 text-xs text-muted;
+  }
+
+  .filter-field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-muted placeholder:text-muted;
+  }
+
+  .cover {
+    --cover-color: #20351f;
+    background-color: var(--cover-color);
+    background-image:
+      linear-gradient(115deg, transparent 48%, #ffffff12 48%, #ffffff12 52%, transparent 52%),
+      repeating-linear-gradient(0deg, #ffffff0f 0 1px, transparent 1px 21px),
+      radial-gradient(ellipse at 50% 30%, #ffffff35, transparent 65%);
+  }
+
+  .cover-blue .cover {
+    --cover-color: #294d79;
+  }
+
+  .cover-red .cover {
+    --cover-color: #792d49;
+  }
+
+  .cover-gold .cover {
+    --cover-color: #6a472d;
+  }
+}
