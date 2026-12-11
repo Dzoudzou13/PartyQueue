@@ -26,7 +26,7 @@
 import type {Game} from '@/types/partyqueue'
 
 defineProps<{
-  game?: Game,
+  game: Game,
 }>(
 
 )

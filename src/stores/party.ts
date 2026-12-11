@@ -76,6 +76,14 @@ const removePlayer = (playerId: string) => {
   activePlayerIds.value = activePlayerIds.value.filter((id) => id !== playerId)
 }
 
+const commonGames = computed(() => {
+  if (activePlayers.value.length === 0) return []
+
+  return gameMatches.value
+  .filter((match) => match.isSuitable && match.ownedCount === match.playerCount)
+  .map((match) => match.game)
+})
+
   return {
     games,
     players,
@@ -90,5 +98,6 @@ const removePlayer = (playerId: string) => {
     toggleWishlist,
     addPlayer,
     removePlayer,
+    commonGames,
   }
 })
