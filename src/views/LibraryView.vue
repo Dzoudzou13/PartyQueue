@@ -69,13 +69,12 @@ const filteredWishlistGames = computed(() => {
     />
 
     <section>
-      <h2 class="mb-4 text-xl font-bold">
-        Vlastním
-        <span class="ml-1 text-sm font-normal text-muted"
-          >{{ filteredOwnedGames.length }} hry</span
-        >
-      </h2>
-      <div class="grid gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
+      <header class="section-heading">
+        <h2>Vlastním <span class="result-count">{{ filteredOwnedGames.length }}</span></h2>
+      </header>
+      <p v-if="!store.ownedGames.length" class="empty-state">V knižnici zatiaľ nemáš žiadnu hru.</p>
+      <p v-else-if="!filteredOwnedGames.length" class="empty-state">Vybraným filtrom nevyhovuje žiadna hra z knižnice.</p>
+      <div v-else class="game-grid">
         <GameCard
           v-for="game in filteredOwnedGames"
           :key="game.id"
@@ -96,14 +95,12 @@ const filteredWishlistGames = computed(() => {
     </section>
 
     <section class="mt-8">
-      <h2 class="mb-4 text-xl font-bold">Chcem si zahrať</h2>
-      <div
-        v-if="filteredWishlistGames.length === 0"
-        class="rounded-xl border border-dashed border-line px-5 py-7 text-sm text-muted"
-      >
-        V zozname želaní zatiaľ nemáš žiadnu hru.
-      </div>
-      <div v-else class="grid gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
+      <header class="section-heading">
+        <h2>Chcem si zahrať <span class="result-count">{{ filteredWishlistGames.length }}</span></h2>
+      </header>
+      <p v-if="!store.wishlistGames.length" class="empty-state">V zozname želaní zatiaľ nemáš žiadnu hru.</p>
+      <p v-else-if="!filteredWishlistGames.length" class="empty-state">Vybraným filtrom nevyhovuje žiadna hra zo zoznamu želaní.</p>
+      <div v-else class="game-grid">
         <GameCard
           v-for="game in filteredWishlistGames"
           :key="game.id"

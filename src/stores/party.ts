@@ -146,7 +146,6 @@ const commonGames = computed(() => {
     try {
       localStorage.setItem(storageKey, JSON.stringify(state))
     } catch {
-      // Keep the current session usable if the browser blocks storage.
     }
   }
 

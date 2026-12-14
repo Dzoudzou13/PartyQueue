@@ -32,95 +32,46 @@ const pickAnotherGame = () => {
   <div>
     <SectionHeading>
       Čo si dnes zahráme<span class="text-lime">?</span>
-      <template #description
-        >Vyberte si z hier, ktoré máte v partii spoločné.</template
-      >
+      <template #description>Vyberte si z hier, ktoré máte v partii spoločné.</template>
     </SectionHeading>
 
-    <div class="grid gap-4 md:grid-cols-2">
-      <section class="panel">
-        <header class="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-bold">Vaša partia</h2>
-          <RouterLink class="text-link" to="/partia"
-            >Zobraziť partiu →</RouterLink
-          >
-        </header>
-
-        <div class="grid grid-cols-2 gap-3">
-          <PlayerChip
-            v-for="player in store.activePlayers"
-            :key="player.id"
-            :player="player"
-            class="rounded-xl bg-raised p-2.5"
-          />
+    <div class="lobby-grid">
+      <section class="lobby-feature" :class="suggestedGame && `cover-${suggestedGame.cover}`">
+        <div v-if="suggestedGame" class="cover lobby-feature-art" aria-hidden="true">
+          <img v-if="suggestedGame.coverUrl" :src="suggestedGame.coverUrl" alt="" />
+          <span v-else>{{ suggestedGame.emoji }}</span>
         </div>
 
-        <div class="mt-5 border-t border-line pt-4">
-          <p class="mb-2 text-sm font-semibold">Preferencie na večer</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="tag">PC</span>
-            <span class="tag">Online multiplayer</span>
-            <span class="tag">{{ store.activePlayers.length }} v partii</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel bg-linear-to-br from-raised via-panel to-[#29213a]">
-        <header class="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-bold">Tip pre partiu</h2>
+        <header class="section-heading">
+          <h2>Tip pre partiu</h2>
           <MatchBadge v-if="suggestedGame">
             {{ store.activePlayers.length }} zo {{ store.activePlayers.length }}
           </MatchBadge>
         </header>
 
-        <div
-          class="cover-blue flex flex-wrap items-center gap-4"
-          v-if="suggestedGame"
-        >
-          <div
-            class="cover grid h-28 w-24 shrink-0 place-items-center rounded-xl text-4xl"
-            aria-hidden="true"
-          >
-            <img
-              v-if="suggestedGame.coverUrl"
-              :src="suggestedGame.coverUrl"
-              alt=""
-              class="h-full w-full object-cover"
-            />
-            <span v-else class="relative drop-shadow-lg">{{ suggestedGame.emoji }}</span>
-          </div>
-          <div>
-            <h3 class="text-2xl font-bold tracking-tight">
-              {{ suggestedGame.title }}
-            </h3>
-            <p class="mt-1 text-sm text-muted">
-              {{ suggestedGame.description }}
-            </p>
-            <div class="mt-3 flex flex-wrap gap-2">
-              <span class="tag">{{ suggestedGame.genre }}</span>
-              <span class="tag">{{ suggestedGame.isFree ? 'Zadarmo' : 'Platená' }}</span>
-            </div>
+        <div v-if="suggestedGame" class="lobby-feature-copy">
+          <h3 class="lobby-feature-title">{{ suggestedGame.title }}</h3>
+          <p class="lobby-feature-description">{{ suggestedGame.description }}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span class="tag">{{ suggestedGame.genre }}</span>
+            <span class="tag">{{ suggestedGame.isFree ? 'Zadarmo' : 'Platená' }}</span>
           </div>
         </div>
+        <p v-else class="text-sm text-muted">Partia nemá žiadnu spoločnú hru.</p>
 
-        <span
-          v-else
-          class="block rounded-xl border border-dashed border-line px-5 py-7 text-sm text-muted"
-          >Partia nemá žiadnu spoločnú hru.</span
-        >
-
-        <div class="mt-5 flex flex-wrap gap-2">
+        <div class="actions mt-5">
           <RouterLink
             v-if="suggestedGame"
             class="button-primary"
             :to="{ name: 'game-detail', params: { id: suggestedGame.id } }"
           >
-            Pozrieť detail
+            Pozrieť detail <span aria-hidden="true">↗</span>
           </RouterLink>
           <RouterLink v-else class="button-primary" :to="{ name: 'games' }">
             Prejsť do katalógu
           </RouterLink>
           <button
+            v-if="suggestedGame"
             class="button-secondary"
             type="button"
             :disabled="store.commonGames.length < 2"
@@ -130,29 +81,34 @@ const pickAnotherGame = () => {
           </button>
         </div>
       </section>
+
+      <section class="panel">
+        <header class="section-heading">
+          <h2>Vaša partia <span class="result-count">{{ store.activePlayers.length }}</span></h2>
+          <RouterLink class="text-link" to="/partia">Spravovať →</RouterLink>
+        </header>
+        <div class="roster-grid">
+          <PlayerChip
+            v-for="player in store.activePlayers"
+            :key="player.id"
+            :player="player"
+            class="player-tile"
+          />
+        </div>
+      </section>
     </div>
 
-    <section class="mt-9">
-      <header class="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-xl font-bold">Hry, ktoré máte všetci</h2>
+    <section class="mt-8 sm:mt-10">
+      <header class="section-heading">
+        <h2>Hry, ktoré máte všetci <span class="result-count">{{ store.commonGames.length }}</span></h2>
         <RouterLink class="text-link" to="/hry">Celý katalóg →</RouterLink>
       </header>
-
-      <div class="grid gap-3 sm:grid-cols-3">
-        <GameCard
-          v-for="game in store.commonGames"
-          :key="game.id"
-          :game="game"
-          class="cover-blue"
-        >
-          <template #meta
-            >{{ game.genre }} · {{ game.platforms.join(", ") }}</template
-          >
+      <div v-if="store.commonGames.length" class="game-grid game-grid--lobby">
+        <GameCard v-for="game in store.commonGames" :key="game.id" :game="game">
+          <template #meta>{{ game.genre }} · {{ game.platforms.join(', ') }}</template>
           <template #footer>
-            <RouterLink
-              class="text-link"
-              :to="{ name: 'game-detail', params: { id: game.id } }"
-              >Detail hry →
+            <RouterLink class="text-link" :to="{ name: 'game-detail', params: { id: game.id } }">
+              Detail hry →
             </RouterLink>
           </template>
         </GameCard>

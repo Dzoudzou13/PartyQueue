@@ -1,12 +1,10 @@
 <template>
-  <!-- Nadpis už zdieľajú všetky podstránky cez sloty. Pri výmene dát
-       pokračuj v používaní slotov description a action podľa potreby. -->
-  <header class="mb-7 flex flex-wrap items-end justify-between gap-4">
+  <header class="page-heading">
     <div>
-      <h1 class="text-3xl leading-tight font-bold tracking-tight sm:text-5xl">
+      <h1 class="page-title">
         <slot />
       </h1>
-      <p class="mt-2 max-w-xl text-sm leading-6 text-muted sm:text-base">
+      <p class="page-description">
         <slot name="description" />
       </p>
     </div>

@@ -41,12 +41,9 @@ const filteredMatches = computed(() => {
       :platforms="platforms" />
 
     <section>
-      <h2 class="mb-4 text-xl font-bold">
-        Hry pre partiu
-        <span class="ml-1 text-sm font-normal text-muted">
-          ({{ filteredMatches.length }})
-        </span>
-      </h2>
+      <header class="section-heading">
+        <h2>Hry pre partiu <span class="result-count">{{ filteredMatches.length }}</span></h2>
+      </header>
 
       <VAlert
         v-if="filteredMatches.length === 0"
@@ -56,7 +53,7 @@ const filteredMatches = computed(() => {
       >
         Nenašli sa žiadne hry
       </VAlert>
-      <div v-else class="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
+      <div v-else class="game-grid">
         <GameCard v-for="match in filteredMatches" :key="match.game.id" :game="match.game">
           <template #meta>
             {{ match.game.genre }} · {{ match.game.platforms.join(', ') }}

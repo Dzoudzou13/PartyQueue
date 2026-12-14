@@ -35,59 +35,78 @@ const isWishlisted = computed(() => {
   <div>
     <RouterLink class="text-link mb-5 inline-block" to="/hry">← Späť na katalóg</RouterLink>
     <template v-if="game">
-      <section class="panel cover-blue grid gap-5 sm:grid-cols-[minmax(10rem,15rem)_1fr] sm:gap-8">
-        <img v-if="game?.coverUrl" :src="game.coverUrl" alt="" class="w-full rounded-xl" />
-        <span v-else>{{ game?.emoji }}</span>
-        <div>
-          <SectionHeading class="mb-4">
-            {{ game?.title || 'Hra sa nenašla' }}
-            <template #description>{{ game?.description || 'Popis hry nie je k dispozícii.' }}</template>
+      <section class="panel detail-panel" :class="`cover-${game.cover}`">
+        <div class="cover detail-cover" aria-hidden="true">
+          <img v-if="game.coverUrl" :src="game.coverUrl" alt="" />
+          <span v-else>{{ game.emoji }}</span>
+        </div>
+        <div class="min-w-0">
+          <SectionHeading class="detail-heading">
+            {{ game.title }}
+            <template #description>{{ game.description }}</template>
           </SectionHeading>
 
-          <dl class="mb-5 flex flex-wrap gap-x-7 gap-y-3">
+          <dl class="detail-facts">
             <div>
-              <dt class="text-xs text-muted">Žáner</dt>
-              <dd class="text-sm font-bold">{{ game?.genre || 'Žáner nie je k dispozícii.' }}</dd>
+              <dt>Žáner</dt>
+              <dd>{{ game.genre }}</dd>
             </div>
             <div>
-              <dt class="text-xs text-muted">Platforma partie</dt>
-              <dd class="text-sm font-bold">{{ game?.platforms?.join(', ') || 'Platforma nie je k dispozícii.' }}</dd>
+              <dt>Platformy</dt>
+              <dd>{{ game.platforms.join(', ') }}</dd>
             </div>
             <div>
-              <dt class="text-xs text-muted">Počet hráčov</dt>
-              <dd class="text-sm font-bold">{{ game?.minPlayers }} – {{ game?.maxPlayers }}</dd>
+              <dt>Počet hráčov</dt>
+              <dd>{{ game.minPlayers === game.maxPlayers ? game.minPlayers : `${game.minPlayers} – ${game.maxPlayers}` }}</dd>
             </div>
             <div>
-              <dt class="text-xs text-muted">Cena</dt>
-              <dd class="text-sm font-bold">{{ game?.isFree ? 'Zadarmo' : 'Platená' }}</dd>
+              <dt>Cena na PC</dt>
+              <dd>{{ game.isFree ? 'Zadarmo' : 'Platená' }}</dd>
             </div>
           </dl>
-          <button type="button" class="button-secondary" @click="store.toggleOwned(game.id)">
-            {{ isOwned ? 'Odobrať z knižnice' : 'Pridať do knižnice' }}
-          </button>
-          <button type="button" class="button-secondary" @click="store.toggleWishlist(game.id)">
-            {{ isWishlisted ? 'Odobrať z wishlistu' : 'Pridať do wishlistu' }}
-          </button>
+          <div class="actions">
+            <button
+              type="button"
+              :class="isOwned ? 'button-secondary' : 'button-primary'"
+              @click="store.toggleOwned(game.id)"
+            >
+              {{ isOwned ? 'Odobrať z knižnice' : 'Pridať do knižnice' }}
+            </button>
+            <button
+              v-if="!isOwned"
+              type="button"
+              class="button-secondary"
+              @click="store.toggleWishlist(game.id)"
+            >
+              {{ isWishlisted ? 'Odobrať z wishlistu' : 'Pridať do wishlistu' }}
+            </button>
+          </div>
         </div>
       </section>
 
       <section class="panel mt-4">
-        <header class="mb-5 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-bold">Kto má túto hru?</h2>
+        <header class="section-heading">
+          <h2>Kto má túto hru?</h2>
           <MatchBadge v-if="match">
             {{ match.ownedCount }} zo {{ match.playerCount }}
           </MatchBadge>
         </header>
 
         <div class="grid gap-3 min-[400px]:grid-cols-2 lg:grid-cols-4">
-          <PlayerChip v-for="player in store.activePlayers" :key="player.id" class="rounded-xl bg-raised p-2.5">
-            <template #avatar>{{ player.emoji }}</template>
-            {{ player.name }}
-            <template #detail>{{ player.ownedGameIds.includes(game.id) ? 'Má hru' : 'Nemá hru' }}</template>
+          <PlayerChip
+            v-for="player in store.activePlayers"
+            :key="player.id"
+            :player="player"
+            class="player-tile"
+          >
+            <template #detail>
+              <span v-if="player.ownedGameIds.includes(game.id)" class="text-lime">Má hru</span>
+              <span v-else>Nemá hru</span>
+            </template>
           </PlayerChip>
         </div>
       </section>
     </template>
-    <p v-else>Hra sa nenašla.</p>
+    <p v-else class="empty-state">Hra sa nenašla.</p>
   </div>
 </template>

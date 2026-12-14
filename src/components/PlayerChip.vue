@@ -14,14 +14,14 @@ const emit = defineEmits<{
 <template>
   <div class="flex min-w-0 items-center gap-3">
     <span
-      class="grid size-10 shrink-0 place-items-center rounded-lg bg-orchid/15 text-lg"
+      class="player-avatar"
       aria-hidden="true"
     >
       <slot name="avatar">{{ player?.emoji }}</slot>
     </span>
 
     <div class="min-w-0">
-      <span class="block text-sm font-semibold">
+      <span class="block truncate text-sm font-bold">
         <slot>{{ player?.name }}</slot>
       </span>
       <span class="block text-xs text-muted">
@@ -32,7 +32,7 @@ const emit = defineEmits<{
     <button
       v-if="removable && player"
       type="button"
-      class="text-link ml-auto shrink-0"
+      class="player-remove"
       @click="emit('remove', player.id)"
     >
       Odobrať

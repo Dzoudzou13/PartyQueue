@@ -42,29 +42,33 @@ const bestMatches = computed(() => {
         >Pozri si, kto hrá a ktoré hry máte spoločné.</template
       >
       <template #action>
-        <form @submit.prevent="handleAddPlayer">
-          <select v-model="selectedPlayerId" class="input-secondary">
-            <option value="">Vyberte hráča</option>
-            <option
-              v-for="player in availablePlayers"
-              :key="player.id"
-              :value="player.id"
-            >
-              {{ player.name }}
-            </option>
-          </select>
-          <button class="button-secondary" type="submit">+ Pridať hráča</button>
+        <form class="party-form" @submit.prevent="handleAddPlayer">
+          <label class="filter-label">
+            <span class="field-label">Dostupní hráči</span>
+            <span class="select-control">
+              <select v-model="selectedPlayerId" class="filter-field">
+                <option value="">{{ availablePlayers.length ? 'Vyber hráča' : 'Všetci sú v partii' }}</option>
+                <option
+                  v-for="player in availablePlayers"
+                  :key="player.id"
+                  :value="player.id"
+                >
+                  {{ player.name }}
+                </option>
+              </select>
+            </span>
+          </label>
+          <button class="button-primary" type="submit" :disabled="!selectedPlayerId">
+            + Pridať hráča
+          </button>
         </form>
       </template>
     </SectionHeading>
 
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="party-grid">
       <section class="panel">
-        <header class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-bold">Zostava</h2>
-          <p class="text-sm text-muted">
-            {{ store.activePlayers.length }} hráči
-          </p>
+        <header class="section-heading">
+          <h2>Zostava <span class="result-count">{{ store.activePlayers.length }}</span></h2>
         </header>
 
         <ul class="divide-y divide-line">
@@ -78,8 +82,6 @@ const bestMatches = computed(() => {
               :removable="player.id !== store.currentPlayer?.id"
               @remove="handleRemovePlayer(player.id)"
             >
-              <template #avatar>{{ player.emoji }}</template>
-              {{ player.name }}
               <template #detail>
                 <span v-if="player.id === store.currentPlayer?.id"
                   >Hostiteľ ·
@@ -92,24 +94,23 @@ const bestMatches = computed(() => {
       </section>
 
       <section class="panel">
-        <header class="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-lg font-bold">Najlepšie zhody</h2>
+        <header class="section-heading">
+          <h2>Najlepšie zhody</h2>
           <RouterLink class="text-link" to="/hry">Katalóg hier →</RouterLink>
         </header>
 
         <span
           v-if="bestMatches.length === 0"
-          class="block rounded-xl border border-dashed border-line px-5 py-7 text-sm text-muted"
+          class="empty-state"
           >Nenašli sa vhodné hry pre túto zostavu.</span
         >
         <ul class="divide-y divide-line" v-else>
           <li
             v-for="match in bestMatches"
             :key="match.game.id"
-            class="flex flex-wrap items-center justify-between gap-2 py-3"
+            class="match-row"
           >
             <RouterLink
-              class="text-sm font-bold hover:text-lime"
               :to="{ name: 'game-detail', params: { id: match.game.id } }"
               >{{ match.game.title }}</RouterLink
             >

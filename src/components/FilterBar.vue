@@ -6,25 +6,31 @@ const platform = defineModel<string>('platform')
 </script>
 
 <template>
-  <fieldset class="mb-6 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]" :disabled="!enabled">
+  <fieldset class="filter-bar" :disabled="!enabled">
     <legend class="sr-only">Filtrovanie hier</legend>
-    <label>
-      <span class="sr-only">Hľadať hru</span>
-      <input v-model="search" class="filter-field" type="search" placeholder="Hľadať hru…" />
+    <label class="filter-label filter-search">
+      <span class="field-label">Hľadať hru</span>
+      <span class="search-control">
+        <input v-model="search" class="filter-field" type="search" placeholder="Názov hry…" />
+      </span>
     </label>
-    <label>
-      <span class="sr-only">Žáner</span>
-      <select v-model="genre" class="filter-field">
-        <option value="">Všetky žánre</option>
-        <option v-for="item in genres" :key="item" :value="item">{{ item }}</option>
-    </select>
+    <label class="filter-label">
+      <span class="field-label">Žáner</span>
+      <span class="select-control">
+        <select v-model="genre" class="filter-field">
+          <option value="">Všetky žánre</option>
+          <option v-for="item in genres" :key="item" :value="item">{{ item }}</option>
+        </select>
+      </span>
     </label>
-    <label>
-      <span class="sr-only">Platforma</span>
-      <select v-model="platform" class="filter-field">
-        <option value="">Všetky platformy</option>
-        <option v-for="item in platforms" :key="item" :value="item">{{ item }}</option>
-      </select>
+    <label class="filter-label">
+      <span class="field-label">Platforma</span>
+      <span class="select-control">
+        <select v-model="platform" class="filter-field">
+          <option value="">Všetky platformy</option>
+          <option v-for="item in platforms" :key="item" :value="item">{{ item }}</option>
+        </select>
+      </span>
     </label>
   </fieldset>
 </template>
